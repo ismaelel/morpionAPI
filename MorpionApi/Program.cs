@@ -1,4 +1,6 @@
 
+using MorpionApi.Services;
+
 namespace MorpionApi
 {
     public class Program
@@ -12,7 +14,7 @@ namespace MorpionApi
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
-
+            builder.Services.AddSingleton<GameEngineService>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

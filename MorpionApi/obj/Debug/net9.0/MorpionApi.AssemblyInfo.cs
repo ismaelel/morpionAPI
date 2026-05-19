@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MorpionApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0c824d01e4ee63ff98e2cf7dcf39a8436cdada3a")]
 [assembly: System.Reflection.AssemblyProductAttribute("MorpionApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MorpionApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
