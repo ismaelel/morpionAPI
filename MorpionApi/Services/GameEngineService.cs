@@ -1,46 +1,48 @@
 ﻿using MorpionApi.Models;
+using System.Collections.Concurrent;
 
 namespace MorpionApi.Services
 {
     public class GameEngineService
     {
-
-        private Game? _currentGame;
+        private readonly ConcurrentDictionary<string, Game> _activeGames = new();
         private readonly Random _random = new();
 
-        public Game CreateGame()
+        public Game CreateGame(string userId)
         {
-            _currentGame = new Game();
-            return _currentGame;
+            var newGame = new Game();
+            _activeGames[userId] = newGame;
+            return newGame;
         }
 
-        public Game? GetCurrentGame()
+        public Game? GetCurrentGame(string userId)
         {
-            return _currentGame;
+            _activeGames.TryGetValue(userId, out var game);
+            return game;
         }
 
-        public Game? PlayMove(int position)
+        public Game? PlayMove(string userId, int position)
         {
-            if (_currentGame == null || _currentGame.Resultat != ' ') return null;
+            if (!_activeGames.TryGetValue(userId, out var game) || game.Resultat != ' ') return null;
 
             // TOUR DE L'HUMAIN ('X')
-            if (position < 0 || position > 8 || _currentGame.Board[position] != ' ') return _currentGame;
+            if (position < 0 || position > 8 || game.Board[position] != ' ') return game;
 
-            _currentGame.Board[position] = 'X';
-            _currentGame.Resultat = VerifierFinDePartie(_currentGame.Board);
+            game.Board[position] = 'X';
+            game.Resultat = VerifierFinDePartie(game.Board);
 
             // TOUR DU BOT ('O')
-            if (_currentGame.Resultat == ' ')
+            if (game.Resultat == ' ')
             {
-                int botMove = GetBotMove(_currentGame.Board);
+                int botMove = GetBotMove(game.Board);
                 if (botMove != -1)
                 {
-                    _currentGame.Board[botMove] = 'O';
-                    _currentGame.Resultat = VerifierFinDePartie(_currentGame.Board);
+                    game.Board[botMove] = 'O';
+                    game.Resultat = VerifierFinDePartie(game.Board);
                 }
             }
 
-            return _currentGame;
+            return game;
         }
 
         private int GetBotMove(char[] board)
